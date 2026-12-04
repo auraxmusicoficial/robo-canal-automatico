@@ -36,7 +36,7 @@ Cada chave vai virar uma "senha secreta" no GitHub (Passo 3). **Nunca cole uma c
 | `CF_ACCOUNT_ID` | **dash.cloudflare.com** (crie a conta) → abra *Workers AI* → o *Account ID* aparece na página |
 | `CF_API_TOKEN` | Cloudflare → ícone do perfil → *My Profile* → *API Tokens* → *Create Token* → modelo **Workers AI** → *Create* |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | veja o **Passo 2.1** |
-| `BUFFER_KEY` | veja o **Passo 2.2** (opcional: só se quiser Instagram e TikTok) |
+| `BUFFER_KEY` | veja o **Passo 2.2** (opcional: só para Instagram e TikTok) |
 | `NTFY_TOPIC` | opcional: instale o app **ntfy** no celular, inscreva-se num nome difícil de adivinhar (exemplo: `meucanal-avisos-8392`) e use esse nome |
 
 ### Passo 2.1 — Chave do YouTube (a parte mais trabalhosa)
@@ -62,9 +62,13 @@ Cada chave vai virar uma "senha secreta" no GitHub (Passo 3). **Nunca cole uma c
 
 ### Passo 2.2 — Buffer (Instagram e TikTok, opcional)
 
-1. Crie uma conta grátis em **buffer.com** e conecte o Instagram (conta profissional) e o TikTok do canal.
-2. Nas configurações do Buffer, procure **API**, crie uma chave e use como `BUFFER_KEY`.
-   O robô descobre sozinho quais redes estão conectadas.
+1. Crie uma conta grátis em **buffer.com**, confirme o e-mail e conecte o Instagram (precisa ser conta profissional) e o TikTok do canal.
+2. Abra **publish.buffer.com/settings/api** → aba **Personal Access** → **+ New Key**.
+3. Dê um nome (exemplo: `robo`), escolha a validade **1 ano**, deixe todas as permissões marcadas e toque em **Generate API Key**.
+4. Copie a chave: ela é o `BUFFER_KEY`.
+
+O robô descobre sozinho quais redes estão conectadas.
+**Atenção:** a chave do Buffer vence depois de 1 ano. Quando vencer, gere outra no mesmo lugar e troque o segredo no GitHub.
 
 ## Passo 3 — Guardar as chaves no GitHub
 
@@ -87,6 +91,25 @@ O exemplo que vem pronto é um canal de "Histórias de Superação". Funciona em
    No modo teste nada é publicado.
 3. Gostou? Pronto: a partir daí o robô faz tudo sozinho, todos os dias, nos horários do `canal.py`.
    Se quiser publicar hoje mesmo, rode de novo deixando o campo vazio.
+
+---
+
+## Quer ajuda do Claude para mudar o robô? (opcional)
+
+O robô funciona sozinho, sem o Claude. Mas, se você quiser pedir mudanças conversando (por exemplo: "muda o tema para curiosidades",
+"coloca mais um horário", "deixa a voz feminina"), dá para ligar o Claude ao seu GitHub:
+
+1. Assine um plano pago do Claude (**Pro**) em **claude.ai**. O plano grátis não mexe no GitHub.
+2. Abra **claude.ai/code**, toque em conectar o **GitHub** e autorize a sua conta.
+   Escolha dar acesso ao repositório do seu robô.
+3. Comece a conversa colando isto:
+
+   > Este é o meu robô de canal automático (repositório `SEU-USUARIO/NOME-DO-REPOSITORIO`).
+   > Leia o LEIAME.md e o canal.py para entender como ele funciona.
+   > Quero que você [diga aqui o que quer mudar]. Me explique antes o que vai fazer.
+   > Nunca coloque chaves ou senhas dentro dos arquivos: elas ficam nos Secrets do GitHub.
+
+Dica: o Claude **não precisa das suas chaves**. Elas continuam guardadas só nos Secrets do GitHub.
 
 ---
 

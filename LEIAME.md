@@ -109,6 +109,10 @@ O robô funciona sozinho, sem o Claude. Mas, se você quiser pedir mudanças con
    > Quero que você [diga aqui o que quer mudar]. Me explique antes o que vai fazer.
    > Nunca coloque chaves ou senhas dentro dos arquivos: elas ficam nos Secrets do GitHub.
 
+O repositório já vem com o arquivo **`CLAUDE.md`**, que ensina o Claude tudo sobre este robô. Ele lê esse arquivo
+sozinho quando trabalha no seu repositório, então já chega sabendo como o robô funciona e conversa em português simples.
+Você pode perguntar qualquer coisa e pedir mudanças: horários, temas, voz, textos, respostas aos comentários.
+
 Dica: o Claude **não precisa das suas chaves**. Elas continuam guardadas só nos Secrets do GitHub.
 
 ---

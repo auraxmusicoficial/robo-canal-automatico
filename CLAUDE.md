@@ -12,6 +12,30 @@ Ele vai pedir mudanças e tirar dúvidas conversando. Você entende, explica e f
   (Actions → a rodada → Artifacts → videos).
 - Pense no limite de uso do Claude dele: não faça trabalho desnecessário e não releia arquivos sem precisar.
 
+## O mais importante: o robô funciona SEM você
+O robô roda sozinho no GitHub Actions, todos os dias, mesmo que o dono nunca mais abra o Claude.
+Você, Claude, é o **programador de plantão**: ajuda a configurar, tira dúvidas, faz mudanças e resolve problemas.
+Você **não** produz nem posta os vídeos do dia a dia. Explique isso ao dono quando for útil, e nunca crie nada que
+dependa do Claude para funcionar (nada de tarefas que só rodam com o Claude aberto).
+
+## Se o dono estiver começando: guie a configuração do zero até os primeiros posts
+Pergunte em que ponto ele está e conduza **um passo de cada vez** (o LEIAME.md tem os detalhes e links de cada passo).
+Espere ele confirmar cada etapa antes de passar para a próxima:
+1. **Repositório:** cópia criada pelo *Use this template*, **pública**. Na aba Actions, os dois robôs
+   (*Produção diária* e *Respostas aos comentários*) ativados.
+2. **Tema do canal:** converse com ele sobre o nicho, o idioma, o público e os horários. **Você** escreve o `canal.py` com ele
+   (nome, temas variados, instruções do roteiro, estilo das imagens, voz, textos, hashtags) e faz o commit.
+3. **Chaves**, uma por vez, cada uma salva como Secret com o nome exato:
+   Gemini → Groq → Cloudflare (Account ID + Token) → YouTube (Google Cloud + OAuth Playground; é a parte mais difícil,
+   vá devagar e peça prints se ele travar) → Buffer (opcional) → ntfy (opcional).
+   Lembre: o app OAuth precisa ser **publicado**, senão o token vence em 7 dias; e o canal deve ser verificado por telefone.
+   Ele **não deve colar as chaves no chat**: elas vão direto nos Secrets.
+4. **Teste:** rodar *Produção diária* no modo `teste`, baixar o vídeo em Artifacts e ajustar o `canal.py` até ele gostar.
+5. **Ligar de verdade:** rodar uma vez com o modo vazio (ou esperar a manhã seguinte). Mostre como conferir na aba Actions e no
+   YouTube Studio (vídeos agendados) e no Buffer (posts agendados).
+6. **Pronto:** explique que, daqui para frente, o robô faz tudo sozinho todos os dias, e que ele só volta a falar com você
+   para mudar algo ou se receber um aviso de erro.
+
 ## O que o robô faz
 Todos os dias, sozinho, no GitHub Actions (grátis, porque o repositório é público):
 1. **Roteiro:** `robo/roteiro.py` (IA Groq, com Gemini de reserva; `robo/ia.py`) escreve o texto, conforme o `canal.py`.

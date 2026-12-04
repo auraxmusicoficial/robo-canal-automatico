@@ -23,6 +23,7 @@ Tempo para configurar: cerca de 1 hora, uma vez só.
 3. Dê um nome ao repositório (exemplo: `meu-canal`), deixe como **Public** e confirme.
    Precisa ser público para o GitHub rodar o robô de graça.
 4. No seu repositório novo, abra a aba **Actions** e, se aparecer um botão verde, toque para ativar os robôs.
+   Depois toque em **Produção diária** e em **Respostas aos comentários**. Se aparecer *This workflow was disabled*, toque em **Enable workflow** nos dois.
 
 ## Passo 2 — Criar as chaves (todas grátis)
 
